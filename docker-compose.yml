@@ -1,0 +1,47 @@
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    container_name: anythingllm
+    ports:
+      - "${ANYTHINGLLM_PORT}:3001"
+    environment:
+      - STORAGE_DIR=/app/server/storage
+    env_file:
+      - .env
+    volumes:
+      - anythingllm_storage:/app/server/storage
+      - ./docs:/documents
+    depends_on:
+      - ollama
+      - weaviate
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "${OLLAMA_PORT}:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+
+  weaviate:
+    image: semitechnologies/weaviate:1.25.6
+    container_name: weaviate
+    ports:
+      - "${WEAVIATE_PORT}:8080"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"
+      ENABLE_MODULES: ""
+      CLUSTER_HOSTNAME: "node1"
+    volumes:
+      - weaviate_storage:/var/lib/weaviate
+
+volumes:
+  anythingllm_storage:
+    name: banking_rag_poc_anythingllm_storage
+  ollama_storage:
+    name: banking_rag_poc_ollama_storage
+  weaviate_storage:
+    name: banking_rag_poc_weaviate_storage

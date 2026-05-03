@@ -1,0 +1,7 @@
+offline/
+*.tar
+*.tar.gz
+.env
+.venv/
+.idea/
+.DS_Store
