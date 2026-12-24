@@ -27,6 +27,21 @@ AnythingLLM
     Docker
     Docker Compose
 
+## Deployment Artifacts
+
+The Docker image archive (about 6 GB) is stored separately from this repository. Access is available on request. The repository contains the Docker Compose configuration and restoration instructions.
+
+Before moving to an offline host, prepare the following files in `offline/`:
+
+- `docker-images.tar` — Docker images for the services
+- `anythingllm-data.tar.gz` — workspace and application settings
+- `ollama-models.tar.gz` — language and embedding models
+- `weaviate-data.tar.gz` — vector index
+
+The restore commands also require the `alpine` image. If it is missing from the archive, transfer it separately. Supply the local `.env` file before starting Docker Compose.
+
+Once configured, Ollama runs both embedding and answer generation locally, so these steps do not require external LLM APIs.
+
 ## Offline Setup & Run
 ###  1. Load Docker images: 
 
